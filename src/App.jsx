@@ -941,15 +941,16 @@ export default function App() {
               </button>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-3">
+            <form onSubmit={handleLogin} autoComplete="off" className="space-y-3">
               <div>
                 <label className="block text-xs font-medium mb-1">E-mail</label>
                 <input
                   type="email"
+                  name="admin_email_login"
+                  autoComplete="off"
                   required
                   value={emailLogin}
                   onChange={(e) => setEmailLogin(e.target.value)}
-                  placeholder="mvininf@gmail.com"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#2B2B2B]/20 text-sm focus:outline-none focus:border-[#4A1525]"
                 />
               </div>
@@ -958,6 +959,8 @@ export default function App() {
                 <label className="block text-xs font-medium mb-1">Senha</label>
                 <input
                   type="password"
+                  name="admin_senha_login"
+                  autoComplete="current-password"
                   required
                   value={senhaLogin}
                   onChange={(e) => setSenhaLogin(e.target.value)}
