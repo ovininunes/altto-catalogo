@@ -26,6 +26,9 @@ function formatarMoeda(valor) {
 }
 
 export default function App() {
+  const [idadeConfirmada, setIdadeConfirmada] = useState(false)
+  const [acessoBloqueado, setAcessoBloqueado] = useState(false)
+
   const [produtos, setProdutos] = useState([])
   const [carregando, setCarregando] = useState(true)
   const [categoriaAtiva, setCategoriaAtiva] = useState('Todos')
@@ -269,6 +272,64 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#2B2B2B] overflow-x-hidden">
+      {!idadeConfirmada && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+          <div className="w-full max-w-md bg-[#F9F8F6] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#4A1525]/20 text-center space-y-5">
+            <div className="flex justify-center">
+              <img
+                src="/logo-altto.png"
+                alt="ALTTO Curadoria de Vinhos e Perfumaria"
+                className="h-24 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <h2 className="text-lg sm:text-xl font-semibold text-[#4A1525]">
+                Confirmação de idade
+              </h2>
+              <p className="text-sm text-[#2B2B2B] leading-relaxed">
+                Este catálogo comercializa bebidas destinadas a maiores de 18 anos
+              </p>
+            </div>
+
+            {acessoBloqueado ? (
+              <div className="space-y-4">
+                <p className="text-xs text-[#4A1525] bg-[#D5E1D9]/60 rounded-2xl p-3.5 leading-relaxed">
+                  A navegação neste catálogo é permitida apenas para maiores de 18 anos.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setAcessoBloqueado(false)}
+                  className="w-full py-3 px-4 rounded-xl border border-[#4A1525]/30 bg-white text-[#2B2B2B] text-sm font-medium hover:bg-[#D5E1D9]/30 transition"
+                >
+                  Voltar
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setAcessoBloqueado(true)}
+                  className="w-full py-3 px-4 rounded-xl border border-[#4A1525]/25 bg-white text-[#2B2B2B] text-sm font-medium hover:bg-[#D5E1D9]/30 transition"
+                >
+                  Sou menor de 18 anos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAcessoBloqueado(false)
+                    setIdadeConfirmada(true)
+                  }}
+                  className="w-full py-3 px-4 rounded-xl bg-[#4A1525] text-[#F9F8F6] text-sm font-medium hover:bg-[#3a101d] transition shadow-md"
+                >
+                  Tenho 18 anos ou mais
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       <header className="sticky top-0 z-30 bg-[#F9F8F6]/95 backdrop-blur border-b border-[#4A1525]/15">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="w-10 sm:w-12 shrink-0" />
