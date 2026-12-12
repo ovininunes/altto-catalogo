@@ -157,7 +157,7 @@ export default function App() {
     })
 
     if (error) {
-      setErroLogin('E-mail ou senha inválidos.')
+      setErroLogin(error.message || 'E-mail ou senha inválidos.')
     } else {
       setModalLoginAberto(false)
       setPainelAdminAberto(true)
