@@ -274,10 +274,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#2B2B2B]">
-      {/* Cabeçalho com Logo Oficial em Destaque no Celular */}
+      {/* Cabeçalho com Logo Oficial em Destaque Real */}
       <header className="sticky top-0 z-30 bg-[#F9F8F6]/95 backdrop-blur border-b border-[#4A1525]/15">
-        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-          <div className="w-9 sm:w-11 shrink-0" />
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+          <div className="w-10 sm:w-12 shrink-0" />
 
           <button
             onClick={() => {
@@ -285,13 +285,13 @@ export default function App() {
               setCategoriaAtiva('Todos')
               setBusca('')
             }}
-            className="flex-1 flex items-center justify-center focus:outline-none py-0.5"
+            className="flex-1 flex items-center justify-center focus:outline-none overflow-hidden py-1"
             title="ALTTO — Início"
           >
             <img
               src="/logo-altto.png"
               alt="ALTTO Curadoria de Vinhos e Perfumaria"
-              className="w-64 sm:w-80 md:w-96 max-h-24 sm:max-h-28 object-contain"
+              className="h-28 sm:h-36 md:h-40 w-auto max-w-[270px] sm:max-w-[360px] object-contain scale-115 sm:scale-110"
             />
           </button>
 
@@ -773,14 +773,16 @@ export default function App() {
         </div>
       )}
 
-      {/* Rodapé: Apenas Logo e Acesso Admin */}
+      {/* Rodapé: Apenas Logo Aumentada e Acesso Admin */}
       <footer className="border-t border-[#4A1525]/15 bg-[#F9F8F6] shrink-0">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          <img
-            src="/logo-altto.png"
-            alt="ALTTO"
-            className="w-20 h-8 object-contain shrink-0"
-          />
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+          <div className="overflow-hidden flex items-center">
+            <img
+              src="/logo-altto.png"
+              alt="ALTTO"
+              className="h-14 sm:h-16 w-auto max-w-[180px] sm:max-w-[220px] object-contain scale-115 origin-left"
+            />
+          </div>
 
           <button
             type="button"
@@ -791,7 +793,7 @@ export default function App() {
                 setModalLoginAberto(true)
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#4A1525] border border-[#4A1525]/20 text-xs font-medium hover:bg-[#D5E1D9]/30 transition shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#4A1525] border border-[#4A1525]/20 text-xs font-medium hover:bg-[#D5E1D9]/30 transition shrink-0"
             title="Área Administrativa"
           >
             <Lock className="w-3 h-3" />
