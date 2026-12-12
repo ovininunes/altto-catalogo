@@ -32,13 +32,11 @@ export default function App() {
   const [busca, setBusca] = useState('')
   const [produtoZoom, setProdutoZoom] = useState(null)
 
-  // Carrinho
   const [carrinho, setCarrinho] = useState([])
   const [carrinhoAberto, setCarrinhoAberto] = useState(false)
   const [cidadeEntrega, setCidadeEntrega] = useState('Londrina')
   const [formaPagamento, setFormaPagamento] = useState('PIX')
 
-  // Admin & Autenticação
   const [session, setSession] = useState(null)
   const [modalLoginAberto, setModalLoginAberto] = useState(false)
   const [painelAdminAberto, setPainelAdminAberto] = useState(false)
@@ -47,13 +45,12 @@ export default function App() {
   const [erroLogin, setErroLogin] = useState('')
   const [entrando, setEntrando] = useState(false)
 
-  // Formulário de Produto (Admin)
   const [editandoId, setEditandoId] = useState(null)
+  const [codigoForm, setCodigoForm] = useState('')
   const [nomeForm, setNomeForm] = useState('')
   const [categoriaForm, setCategoriaForm] = useState('Vinhos')
   const [precoForm, setPrecoForm] = useState('')
   const [versoForm, setVersoForm] = useState('')
-  const [statusForm, setStatusForm] = useState('Disponível')
   const [imagemUrlForm, setImagemUrlForm] = useState('')
   const [arquivoFoto, setArquivoFoto] = useState(null)
   const [salvandoProduto, setSalvandoProduto] = useState(false)
@@ -88,7 +85,6 @@ export default function App() {
     setCarregando(false)
   }
 
-  // Funções do Carrinho
   function adicionarAoCarrinho(produto) {
     setCarrinho((prev) => {
       const existente = prev.find((item) => item.id === produto.id)
@@ -121,22 +117,22 @@ export default function App() {
     if (carrinho.length === 0) return
 
     const linhasItens = carrinho
-      .map(
-        (item) =>
-          `• ${item.qtd}x ${item.nome} — ${formatarMoeda(
-            Number(item.preco) * item.qtd
-          )}`
-      )
+      .map((item) => {
+        const codigoParte = item.codigo ? `[Cód: ${item.codigo}] ` : ''
+        return `• ${item.qtd}x ${codigoParte}${item.nome} — ${formatarMoeda(
+          Number(item.preco) * item.qtd
+        )}`
+      })
       .join('\n')
 
     const mensagem = [
-      'Olá, *ALTTO*! Gostaria de fazer o seguinte pedido pelo catálogo:',
+      'Olá, ALTTO! Gostaria de fazer o seguinte pedido pelo catálogo:',
       '',
       linhasItens,
       '',
-      `*Total:* ${formatarMoeda(totalValorCarrinho)}`,
-      `*Entrega:* ${cidadeEntrega} (consultar taxa de entrega)`,
-      `*Pagamento:* ${formaPagamento}`,
+      `Total: ${formatarMoeda(totalValorCarrinho)}`,
+      `Entrega: ${cidadeEntrega} (consultar taxa de entrega)`,
+      `Pagamento: ${formaPagamento}`,
     ].join('\n')
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -145,7 +141,6 @@ export default function App() {
     window.open(url, '_blank')
   }
 
-  // Funções de Login e Admin
   async function handleLogin(e) {
     e.preventDefault()
     setEntrando(true)
@@ -174,22 +169,22 @@ export default function App() {
 
   function limparFormulario() {
     setEditandoId(null)
+    setCodigoForm('')
     setNomeForm('')
     setCategoriaForm('Vinhos')
     setPrecoForm('')
     setVersoForm('')
-    setStatusForm('Disponível')
     setImagemUrlForm('')
     setArquivoFoto(null)
   }
 
   function iniciarEdicao(produto) {
     setEditandoId(produto.id)
+    setCodigoForm(produto.codigo || '')
     setNomeForm(produto.nome)
     setCategoriaForm(produto.categoria || 'Vinhos')
     setPrecoForm(String(produto.preco))
     setVersoForm(produto.verso_info || '')
-    setStatusForm(produto.status || 'Disponível')
     setImagemUrlForm(produto.imagem_url || '')
     setArquivoFoto(null)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -223,11 +218,11 @@ export default function App() {
       }
 
       const dadosProduto = {
+        codigo: codigoForm.trim(),
         nome: nomeForm.trim(),
         categoria: categoriaForm,
         preco: Number(String(precoForm).replace(',', '.')),
         verso_info: versoForm.trim(),
-        status: statusForm,
         imagem_url: urlFinalImagem,
       }
 
@@ -259,14 +254,14 @@ export default function App() {
     }
   }
 
-  // Produtos visíveis na vitrine pública
   const produtosFiltrados = produtos.filter((p) => {
-    if (!painelAdminAberto && p.status === 'Oculto') return false
     const bateCategoria =
       categoriaAtiva === 'Todos' || p.categoria === categoriaAtiva
+    const termo = busca.toLowerCase()
     const bateBusca =
-      p.nome.toLowerCase().includes(busca.toLowerCase()) ||
-      (p.verso_info || '').toLowerCase().includes(busca.toLowerCase())
+      p.nome.toLowerCase().includes(termo) ||
+      (p.codigo || '').toLowerCase().includes(termo) ||
+      (p.verso_info || '').toLowerCase().includes(termo)
     return bateCategoria && bateBusca
   })
 
@@ -274,7 +269,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#2B2B2B] overflow-x-hidden">
-      {/* Cabeçalho com Logo Vazada em Destaque */}
       <header className="sticky top-0 z-30 bg-[#F9F8F6]/95 backdrop-blur border-b border-[#4A1525]/15">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="w-10 sm:w-12 shrink-0" />
@@ -309,7 +303,6 @@ export default function App() {
           </button>
         </div>
 
-        {/* Barra de Busca e Categorias Compactadas (Vitrine) */}
         {!painelAdminAberto && (
           <div className="max-w-6xl mx-auto px-3 sm:px-4 pb-2.5 space-y-2">
             <div className="relative">
@@ -318,7 +311,7 @@ export default function App() {
                 type="text"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar vinho, perfumaria, cosmético ou embalagem..."
+                placeholder="Buscar por código, vinho, perfumaria, cosmético ou embalagem..."
                 className="w-full pl-10 pr-9 py-2 text-sm rounded-full bg-white border border-[#4A1525]/15 focus:outline-none focus:border-[#4A1525]"
               />
               {busca && (
@@ -355,10 +348,8 @@ export default function App() {
         )}
       </header>
 
-      {/* Conteúdo Principal */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
         {painelAdminAberto && session ? (
-          /* PAINEL ADMIN (GERENCIAMENTO PELO CELULAR OU PC) */
           <div className="space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-[#4A1525]/15">
               <div>
@@ -386,7 +377,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Formulário de Cadastro / Edição */}
             <form
               onSubmit={salvarProduto}
               className="bg-white p-5 rounded-2xl border border-[#4A1525]/15 space-y-4 shadow-sm"
@@ -407,6 +397,19 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium mb-1">
+                    Código do produto
+                  </label>
+                  <input
+                    type="text"
+                    value={codigoForm}
+                    onChange={(e) => setCodigoForm(e.target.value)}
+                    placeholder="Ex: VIN-001"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#2B2B2B]/20 text-sm focus:outline-none focus:border-[#4A1525]"
+                  />
+                </div>
+
                 <div>
                   <label className="block text-xs font-medium mb-1">
                     Nome do produto *
@@ -451,20 +454,6 @@ export default function App() {
                     placeholder="Ex: 65.00"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#2B2B2B]/20 text-sm focus:outline-none focus:border-[#4A1525]"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium mb-1">
-                    Visibilidade no catálogo
-                  </label>
-                  <select
-                    value={statusForm}
-                    onChange={(e) => setStatusForm(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#2B2B2B]/20 text-sm bg-white focus:outline-none focus:border-[#4A1525]"
-                  >
-                    <option value="Disponível">Disponível (Visível)</option>
-                    <option value="Oculto">Oculto (Rascunho)</option>
-                  </select>
                 </div>
               </div>
 
@@ -516,7 +505,6 @@ export default function App() {
               </button>
             </form>
 
-            {/* Lista de Produtos Cadastrados */}
             <div className="space-y-3">
               <h3 className="font-semibold text-[#4A1525]">
                 Produtos Cadastrados ({produtos.length})
@@ -539,17 +527,11 @@ export default function App() {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <p className="font-medium text-sm truncate">
-                          {prod.nome}
-                        </p>
-                        {prod.status === 'Oculto' && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#2B2B2B]/10 text-[#2B2B2B]">
-                            Oculto
-                          </span>
-                        )}
-                      </div>
+                      <p className="font-medium text-sm truncate">
+                        {prod.nome}
+                      </p>
                       <p className="text-xs text-[#2B2B2B]/60">
+                        {prod.codigo ? `Cód: ${prod.codigo} • ` : ''}
                         {prod.categoria}
                       </p>
                       <p className="text-sm font-semibold text-[#4A1525]">
@@ -578,7 +560,6 @@ export default function App() {
             </div>
           </div>
         ) : (
-          /* VITRINE PÚBLICA COM CARDS QUADRADOS E ZOOM AO CLICAR */
           <>
             {carregando ? (
               <div className="text-center py-14 text-sm text-[#2B2B2B]/60">
@@ -618,7 +599,6 @@ export default function App() {
                       key={produto.id}
                       className="flex flex-col bg-white rounded-2xl border border-[#4A1525]/12 overflow-hidden shadow-xs"
                     >
-                      {/* Área Quadrada com Zoom ao Clicar */}
                       <div
                         onClick={() => setProdutoZoom(produto)}
                         role="button"
@@ -643,7 +623,6 @@ export default function App() {
                           </div>
                         )}
 
-                        {/* Botão + no canto superior direito para abrir o zoom */}
                         <button
                           type="button"
                           onClick={(e) => {
@@ -657,12 +636,16 @@ export default function App() {
                         </button>
                       </div>
 
-                      {/* Rodapé do Card: Nome, Preço e Adicionar */}
                       <div className="p-3 flex-1 flex flex-col justify-between gap-2.5">
                         <div
                           onClick={() => setProdutoZoom(produto)}
                           className="cursor-pointer"
                         >
+                          {produto.codigo && (
+                            <p className="text-[10px] font-medium uppercase tracking-wider text-[#2B2B2B]/60 mb-0.5">
+                              Cód: {produto.codigo}
+                            </p>
+                          )}
                           <h3 className="text-xs sm:text-sm font-medium text-[#2B2B2B] line-clamp-2 leading-snug">
                             {produto.nome}
                           </h3>
@@ -702,7 +685,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Modal de Zoom e Informações Completas do Produto */}
       {produtoZoom && (
         <div
           onClick={() => setProdutoZoom(null)}
@@ -742,9 +724,16 @@ export default function App() {
 
             <div className="p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-4">
-                <h2 className="text-lg sm:text-xl font-semibold text-[#2B2B2B] leading-snug">
-                  {produtoZoom.nome}
-                </h2>
+                <div>
+                  {produtoZoom.codigo && (
+                    <p className="text-xs font-medium text-[#2B2B2B]/60 mb-0.5">
+                      Código: {produtoZoom.codigo}
+                    </p>
+                  )}
+                  <h2 className="text-lg sm:text-xl font-semibold text-[#2B2B2B] leading-snug">
+                    {produtoZoom.nome}
+                  </h2>
+                </div>
                 <span className="text-lg sm:text-xl font-bold text-[#4A1525] shrink-0">
                   {formatarMoeda(produtoZoom.preco)}
                 </span>
@@ -773,7 +762,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Rodapé: Apenas Acesso Admin */}
       <footer className="border-t border-[#4A1525]/15 bg-[#F9F8F6] shrink-0">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-end">
           <button
@@ -794,7 +782,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Gaveta Lateral do Carrinho */}
       {carrinhoAberto && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs">
           <div className="w-full max-w-md bg-[#F9F8F6] h-full flex flex-col shadow-2xl">
@@ -832,6 +819,11 @@ export default function App() {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
+                      {item.codigo && (
+                        <p className="text-[10px] font-medium text-[#2B2B2B]/60">
+                          Cód: {item.codigo}
+                        </p>
+                      )}
                       <p className="text-xs font-medium truncate">
                         {item.nome}
                       </p>
@@ -927,7 +919,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Modal de Login Administrativo */}
       {modalLoginAberto && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
           <div className="w-full max-w-sm bg-white rounded-2xl p-6 shadow-xl border border-[#4A1525]/15 space-y-4">
