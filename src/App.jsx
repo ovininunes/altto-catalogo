@@ -273,7 +273,7 @@ export default function App() {
   const temFiltroAtivo = categoriaAtiva !== 'Todos' || busca.trim() !== ''
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#2B2B2B]">
+    <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#2B2B2B] overflow-x-hidden">
       {/* Cabeçalho com Logo Vazada em Destaque */}
       <header className="sticky top-0 z-30 bg-[#F9F8F6]/95 backdrop-blur border-b border-[#4A1525]/15">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
@@ -309,9 +309,9 @@ export default function App() {
           </button>
         </div>
 
-        {/* Barra de Busca e Categorias (Vitrine) */}
+        {/* Barra de Busca e Categorias Compactadas (Vitrine) */}
         {!painelAdminAberto && (
-          <div className="max-w-6xl mx-auto px-4 pb-3 space-y-2.5">
+          <div className="max-w-6xl mx-auto px-3 sm:px-4 pb-2.5 space-y-2">
             <div className="relative">
               <Search className="w-4 h-4 text-[#2B2B2B]/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -333,14 +333,14 @@ export default function App() {
               )}
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 max-w-full">
               {CATEGORIAS.map((cat) => {
                 const ativa = categoriaAtiva === cat
                 return (
                   <button
                     key={cat}
                     onClick={() => setCategoriaAtiva(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs whitespace-nowrap transition shrink-0 ${
                       ativa
                         ? 'bg-[#4A1525] text-[#F9F8F6] font-medium'
                         : 'bg-white text-[#2B2B2B] border border-[#4A1525]/15 hover:bg-[#D5E1D9]/40'
