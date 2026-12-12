@@ -274,9 +274,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#2B2B2B]">
-      {/* Cabeçalho com Logo Oficial em Destaque Real */}
+      {/* Cabeçalho com Logo Vazada em Destaque */}
       <header className="sticky top-0 z-30 bg-[#F9F8F6]/95 backdrop-blur border-b border-[#4A1525]/15">
-        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="w-10 sm:w-12 shrink-0" />
 
           <button
@@ -285,13 +285,13 @@ export default function App() {
               setCategoriaAtiva('Todos')
               setBusca('')
             }}
-            className="flex-1 flex items-center justify-center focus:outline-none overflow-hidden py-1"
+            className="flex-1 flex items-center justify-center focus:outline-none py-0.5"
             title="ALTTO — Início"
           >
             <img
               src="/logo-altto.png"
               alt="ALTTO Curadoria de Vinhos e Perfumaria"
-              className="h-28 sm:h-36 md:h-40 w-auto max-w-[270px] sm:max-w-[360px] object-contain scale-115 sm:scale-110"
+              className="h-28 sm:h-36 md:h-40 w-auto max-w-[260px] sm:max-w-[350px] object-contain mix-blend-multiply"
             />
           </button>
 
@@ -773,16 +773,14 @@ export default function App() {
         </div>
       )}
 
-      {/* Rodapé: Apenas Logo Aumentada e Acesso Admin */}
+      {/* Rodapé: Logo Vazada Proporcional e Acesso Admin */}
       <footer className="border-t border-[#4A1525]/15 bg-[#F9F8F6] shrink-0">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-          <div className="overflow-hidden flex items-center">
-            <img
-              src="/logo-altto.png"
-              alt="ALTTO"
-              className="h-14 sm:h-16 w-auto max-w-[180px] sm:max-w-[220px] object-contain scale-115 origin-left"
-            />
-          </div>
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <img
+            src="/logo-altto.png"
+            alt="ALTTO"
+            className="h-11 sm:h-12 w-auto max-w-[165px] sm:max-w-[190px] object-contain mix-blend-multiply shrink-0"
+          />
 
           <button
             type="button"
