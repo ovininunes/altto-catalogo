@@ -773,15 +773,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Rodapé: Logo Vazada Proporcional e Acesso Admin */}
+      {/* Rodapé: Apenas Acesso Admin */}
       <footer className="border-t border-[#4A1525]/15 bg-[#F9F8F6] shrink-0">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          <img
-            src="/logo-altto.png"
-            alt="ALTTO"
-            className="h-11 sm:h-12 w-auto max-w-[165px] sm:max-w-[190px] object-contain mix-blend-multiply shrink-0"
-          />
-
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-end">
           <button
             type="button"
             onClick={() => {
