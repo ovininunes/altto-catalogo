@@ -100,6 +100,18 @@ export default function App() {
     })
   }
 
+  function finalizarComProduto(produto) {
+    setCarrinho((prev) => {
+      const existente = prev.find((item) => item.id === produto.id)
+      if (existente) {
+        return prev
+      }
+      return [...prev, { ...produto, qtd: 1 }]
+    })
+    setProdutoZoom(null)
+    setCarrinhoAberto(true)
+  }
+
   function alterarQtdCarrinho(id, delta) {
     setCarrinho((prev) =>
       prev
@@ -807,17 +819,28 @@ export default function App() {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  adicionarAoCarrinho(produtoZoom)
-                  setProdutoZoom(null)
-                }}
-                className="w-full py-3.5 rounded-xl bg-[#4A1525] text-[#F9F8F6] font-medium text-sm flex items-center justify-center gap-2 hover:bg-[#3a101d] transition shadow-md"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                Adicionar ao carrinho
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    adicionarAoCarrinho(produtoZoom)
+                    setProdutoZoom(null)
+                  }}
+                  className="w-full py-3.5 px-4 rounded-xl border border-[#4A1525]/30 bg-white text-[#4A1525] font-medium text-sm flex items-center justify-center gap-2 hover:bg-[#D5E1D9]/30 transition"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  Adicionar ao carrinho
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => finalizarComProduto(produtoZoom)}
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#4A1525] text-[#F9F8F6] font-medium text-sm flex items-center justify-center gap-2 hover:bg-[#3a101d] transition shadow-md"
+                >
+                  <Send className="w-4 h-4" />
+                  Finalizar
+                </button>
+              </div>
             </div>
           </div>
         </div>
