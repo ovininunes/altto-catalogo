@@ -806,11 +806,11 @@ export default function App() {
       {produtoZoom && (
         <div
           onClick={() => setProdutoZoom(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/75 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full h-full bg-[#F9F8F6] flex flex-col overflow-hidden"
+            className="w-full max-w-4xl h-[93vh] sm:h-[92vh] bg-[#F9F8F6] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D5E1D9]/80 flex flex-col"
           >
             <div className="relative flex-1 min-h-0 w-full bg-[#1a1516] flex items-center justify-center">
               {produtoZoom.imagem_url ? (
@@ -830,12 +830,12 @@ export default function App() {
                 type="button"
                 onClick={() => setProdutoZoom(null)}
                 aria-label="Fechar zoom"
-                className="fixed top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#4A1525] text-[#F9F8F6] flex items-center justify-center shadow-lg hover:bg-[#3a101d] transition"
+                className="absolute top-3.5 right-3.5 z-10 w-10 h-10 rounded-full bg-[#4A1525] text-[#F9F8F6] flex items-center justify-center shadow-lg border border-white/20 hover:bg-[#3a101d] transition"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="absolute bottom-3 left-3 text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-[#D5E1D9] text-[#2B2B2B] font-medium shadow-xs">
+              <span className="absolute bottom-3.5 left-3.5 text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-[#D5E1D9] text-[#2B2B2B] font-medium shadow-xs">
                 {produtoZoom.categoria}
               </span>
             </div>
