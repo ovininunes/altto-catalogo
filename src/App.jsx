@@ -806,21 +806,21 @@ export default function App() {
       {produtoZoom && (
         <div
           onClick={() => setProdutoZoom(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[92vh] bg-[#F9F8F6] rounded-3xl overflow-hidden shadow-2xl border border-[#4A1525]/15 flex flex-col"
+            className="w-full h-full bg-[#F9F8F6] flex flex-col overflow-hidden"
           >
-            <div className="relative h-56 sm:h-72 w-full bg-white shrink-0">
+            <div className="relative flex-1 min-h-0 w-full bg-[#1a1516] flex items-center justify-center">
               {produtoZoom.imagem_url ? (
                 <img
                   src={produtoZoom.imagem_url}
                   alt={produtoZoom.nome}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-[#2B2B2B]/30">
+                <div className="w-full h-full flex flex-col items-center justify-center text-white/40">
                   <ImageIcon className="w-12 h-12 mb-2" />
                   <span className="text-xs">Sem foto</span>
                 </div>
@@ -830,18 +830,18 @@ export default function App() {
                 type="button"
                 onClick={() => setProdutoZoom(null)}
                 aria-label="Fechar zoom"
-                className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#4A1525] text-[#F9F8F6] flex items-center justify-center shadow-lg hover:bg-[#3a101d] transition"
+                className="fixed top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#4A1525] text-[#F9F8F6] flex items-center justify-center shadow-lg hover:bg-[#3a101d] transition"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="absolute bottom-3.5 left-3.5 text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-[#D5E1D9] text-[#2B2B2B] font-medium shadow-xs">
+              <span className="absolute bottom-3 left-3 text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-[#D5E1D9] text-[#2B2B2B] font-medium shadow-xs">
                 {produtoZoom.categoria}
               </span>
             </div>
 
-            <div className="p-4 sm:p-5 flex-1 min-h-0 flex flex-col gap-3">
-              <div className="flex items-start justify-between gap-4 shrink-0">
+            <div className="p-4 sm:p-5 bg-[#F9F8F6] border-t border-[#4A1525]/15 space-y-3 shrink-0">
+              <div className="flex items-start justify-between gap-4">
                 <div>
                   {produtoZoom.codigo && (
                     <p className="text-xs font-medium text-[#2B2B2B]/60 mb-0.5">
@@ -857,33 +857,33 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="bg-white p-3.5 rounded-2xl border border-[#4A1525]/10 h-28 sm:h-32 overflow-y-scroll shrink-0">
+              <div className="bg-white p-3.5 rounded-2xl border border-[#4A1525]/10 h-24 sm:h-28 overflow-y-scroll">
                 <p className="text-sm text-[#2B2B2B]/90 leading-relaxed whitespace-pre-line">
                   {produtoZoom.verso_info ||
                     'Curadoria exclusiva ALTTO. Adicione ao carrinho para finalizar seu pedido pelo WhatsApp.'}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 shrink-0 mt-auto">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     adicionarAoCarrinho(produtoZoom)
                     setProdutoZoom(null)
                   }}
-                  className="w-full py-2.5 px-4 rounded-xl border border-[#4A1525]/30 bg-white text-[#4A1525] font-medium text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#D5E1D9]/30 transition"
+                  className="w-full py-2.5 px-2.5 rounded-xl border border-[#4A1525]/30 bg-white text-[#4A1525] font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:bg-[#D5E1D9]/30 transition whitespace-nowrap"
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  Adicionar ao carrinho
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
+                  <span>Adicionar ao carrinho</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => finalizarComProduto(produtoZoom)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#4A1525] text-[#F9F8F6] font-medium text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#3a101d] transition shadow-md"
+                  className="w-full py-2.5 px-2.5 rounded-xl bg-[#4A1525] text-[#F9F8F6] font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:bg-[#3a101d] transition shadow-md whitespace-nowrap"
                 >
-                  <Send className="w-4 h-4" />
-                  Finalizar
+                  <Send className="w-4 h-4 shrink-0" />
+                  <span>Finalizar</span>
                 </button>
               </div>
             </div>
