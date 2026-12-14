@@ -163,6 +163,10 @@ export default function App() {
     )
   }
 
+  function removerItemCarrinho(id) {
+    setCarrinho((prev) => prev.filter((item) => item.id !== id))
+  }
+
   const totalItensCarrinho = carrinho.reduce((acc, item) => acc + item.qtd, 0)
   const totalValorCarrinho = carrinho.reduce(
     (acc, item) => acc + Number(item.preco) * item.qtd,
@@ -187,7 +191,7 @@ export default function App() {
       linhasItens,
       '',
       `Total: ${formatarMoeda(totalValorCarrinho)}`,
-      `Entrega: ${cidadeEntrega} (consultar taxa de entrega)`,
+      `Entrega: ${cidadeEntrega} (consulte taxas)`,
       `Pagamento: ${formaPagamento}`,
     ].join('\n')
 
@@ -802,13 +806,13 @@ export default function App() {
       {produtoZoom && (
         <div
           onClick={() => setProdutoZoom(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-[#F9F8F6] rounded-3xl overflow-hidden shadow-2xl border border-[#4A1525]/15 my-auto"
+            className="w-full max-w-lg max-h-[92vh] bg-[#F9F8F6] rounded-3xl overflow-hidden shadow-2xl border border-[#4A1525]/15 flex flex-col"
           >
-            <div className="relative aspect-square w-full bg-white">
+            <div className="relative h-56 sm:h-72 w-full bg-white shrink-0">
               {produtoZoom.imagem_url ? (
                 <img
                   src={produtoZoom.imagem_url}
@@ -836,38 +840,38 @@ export default function App() {
               </span>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-4">
-              <div className="flex items-start justify-between gap-4">
+            <div className="p-4 sm:p-5 flex-1 min-h-0 flex flex-col gap-3">
+              <div className="flex items-start justify-between gap-4 shrink-0">
                 <div>
                   {produtoZoom.codigo && (
                     <p className="text-xs font-medium text-[#2B2B2B]/60 mb-0.5">
                       Código: {produtoZoom.codigo}
                     </p>
                   )}
-                  <h2 className="text-lg sm:text-xl font-semibold text-[#2B2B2B] leading-snug">
+                  <h2 className="text-base sm:text-xl font-semibold text-[#2B2B2B] leading-snug">
                     {produtoZoom.nome}
                   </h2>
                 </div>
-                <span className="text-lg sm:text-xl font-bold text-[#4A1525] shrink-0">
+                <span className="text-base sm:text-xl font-bold text-[#4A1525] shrink-0">
                   {formatarMoeda(produtoZoom.preco)}
                 </span>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-[#4A1525]/10 max-h-48 overflow-y-auto">
+              <div className="bg-white p-3.5 rounded-2xl border border-[#4A1525]/10 h-28 sm:h-32 overflow-y-scroll shrink-0">
                 <p className="text-sm text-[#2B2B2B]/90 leading-relaxed whitespace-pre-line">
                   {produtoZoom.verso_info ||
                     'Curadoria exclusiva ALTTO. Adicione ao carrinho para finalizar seu pedido pelo WhatsApp.'}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 shrink-0 mt-auto">
                 <button
                   type="button"
                   onClick={() => {
                     adicionarAoCarrinho(produtoZoom)
                     setProdutoZoom(null)
                   }}
-                  className="w-full py-3.5 px-4 rounded-xl border border-[#4A1525]/30 bg-white text-[#4A1525] font-medium text-sm flex items-center justify-center gap-2 hover:bg-[#D5E1D9]/30 transition"
+                  className="w-full py-2.5 px-4 rounded-xl border border-[#4A1525]/30 bg-white text-[#4A1525] font-medium text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#D5E1D9]/30 transition"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   Adicionar ao carrinho
@@ -876,7 +880,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => finalizarComProduto(produtoZoom)}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#4A1525] text-[#F9F8F6] font-medium text-sm flex items-center justify-center gap-2 hover:bg-[#3a101d] transition shadow-md"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#4A1525] text-[#F9F8F6] font-medium text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#3a101d] transition shadow-md"
                 >
                   <Send className="w-4 h-4" />
                   Finalizar
@@ -932,7 +936,7 @@ export default function App() {
                 carrinho.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center gap-3 bg-white p-3 rounded-2xl border border-[#4A1525]/10"
+                    className="flex items-center gap-2.5 bg-white p-3 rounded-2xl border border-[#4A1525]/10"
                   >
                     <div className="w-14 h-14 rounded-xl bg-[#F9F8F6] overflow-hidden shrink-0">
                       {item.imagem_url && (
@@ -956,21 +960,35 @@ export default function App() {
                         {formatarMoeda(Number(item.preco) * item.qtd)}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2 bg-[#F9F8F6] rounded-xl px-2 py-1 border border-[#2B2B2B]/10">
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-1.5 bg-[#F9F8F6] rounded-xl px-2 py-1 border border-[#2B2B2B]/10">
+                        <button
+                          type="button"
+                          onClick={() => alterarQtdCarrinho(item.id, -1)}
+                          className="w-6 h-6 flex items-center justify-center font-bold text-[#4A1525]"
+                        >
+                          -
+                        </button>
+                        <span className="text-xs font-semibold min-w-4 text-center">
+                          {item.qtd}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => alterarQtdCarrinho(item.id, 1)}
+                          className="w-6 h-6 flex items-center justify-center font-bold text-[#4A1525]"
+                        >
+                          +
+                        </button>
+                      </div>
+
                       <button
-                        onClick={() => alterarQtdCarrinho(item.id, -1)}
-                        className="w-6 h-6 flex items-center justify-center font-bold text-[#4A1525]"
+                        type="button"
+                        onClick={() => removerItemCarrinho(item.id)}
+                        aria-label={`Excluir ${item.nome} do carrinho`}
+                        title="Excluir produto"
+                        className="p-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 transition"
                       >
-                        -
-                      </button>
-                      <span className="text-xs font-semibold min-w-4 text-center">
-                        {item.qtd}
-                      </span>
-                      <button
-                        onClick={() => alterarQtdCarrinho(item.id, 1)}
-                        className="w-6 h-6 flex items-center justify-center font-bold text-[#4A1525]"
-                      >
-                        +
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -981,10 +999,7 @@ export default function App() {
             {carrinho.length > 0 && (
               <div className="p-4 bg-white border-t border-[#4A1525]/10 space-y-3">
                 <div className="rounded-xl bg-[#D5E1D9]/45 px-3 py-2 text-[11px] text-[#2B2B2B] leading-snug">
-                  <span className="font-semibold text-[#4A1525]">
-                    Entregas locais:
-                  </span>{' '}
-                  Londrina, Ibiporã e Cambé — {cidadeEntrega} (consultar taxa de entrega).
+                  Entregas: Londrina, Ibiporã e Cambé (consulte taxas)
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -997,9 +1012,9 @@ export default function App() {
                       onChange={(e) => setCidadeEntrega(e.target.value)}
                       className="w-full px-3 py-2 rounded-xl border border-[#2B2B2B]/20 text-xs bg-[#F9F8F6]"
                     >
-                      <option value="Londrina">Londrina (consultar taxa de entrega)</option>
-                      <option value="Ibiporã">Ibiporã (consultar taxa de entrega)</option>
-                      <option value="Cambé">Cambé (consultar taxa de entrega)</option>
+                      <option value="Londrina">Londrina</option>
+                      <option value="Ibiporã">Ibiporã</option>
+                      <option value="Cambé">Cambé</option>
                     </select>
                   </div>
 
