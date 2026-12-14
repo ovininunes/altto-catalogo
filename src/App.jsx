@@ -17,12 +17,25 @@ import { supabase } from './lib/supabase'
 
 const CATEGORIAS = ['Todos', 'Vinhos', 'Perfumaria', 'Cosméticos', 'Embalagens']
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5543984921161'
+const STORAGE_CARRINHO = 'altto_catalogo_carrinho_v1'
+const STORAGE_CIDADE = 'altto_catalogo_cidade_v1'
+const STORAGE_PAGAMENTO = 'altto_catalogo_pagamento_v1'
 
 function formatarMoeda(valor) {
   return Number(valor || 0).toLocaleString('pt-BR', {
     style: 'currency',
     currency: 'BRL',
   })
+}
+
+function lerCarrinhoSalvo() {
+  try {
+    const salvo = localStorage.getItem(STORAGE_CARRINHO)
+    const parsed = salvo ? JSON.parse(salvo) : []
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
 }
 
 export default function App() {
@@ -35,10 +48,14 @@ export default function App() {
   const [busca, setBusca] = useState('')
   const [produtoZoom, setProdutoZoom] = useState(null)
 
-  const [carrinho, setCarrinho] = useState([])
+  const [carrinho, setCarrinho] = useState(() => lerCarrinhoSalvo())
   const [carrinhoAberto, setCarrinhoAberto] = useState(false)
-  const [cidadeEntrega, setCidadeEntrega] = useState('Londrina')
-  const [formaPagamento, setFormaPagamento] = useState('PIX')
+  const [cidadeEntrega, setCidadeEntrega] = useState(
+    () => localStorage.getItem(STORAGE_CIDADE) || 'Londrina'
+  )
+  const [formaPagamento, setFormaPagamento] = useState(
+    () => localStorage.getItem(STORAGE_PAGAMENTO) || 'PIX'
+  )
 
   const [session, setSession] = useState(null)
   const [modalLoginAberto, setModalLoginAberto] = useState(false)
@@ -57,6 +74,30 @@ export default function App() {
   const [imagemUrlForm, setImagemUrlForm] = useState('')
   const [arquivoFoto, setArquivoFoto] = useState(null)
   const [salvandoProduto, setSalvandoProduto] = useState(false)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_CARRINHO, JSON.stringify(carrinho))
+    } catch {
+      // ignora erro de armazenamento cheio ou bloqueado
+    }
+  }, [carrinho])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_CIDADE, cidadeEntrega)
+    } catch {
+      // ignora erro de armazenamento
+    }
+  }, [cidadeEntrega])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_PAGAMENTO, formaPagamento)
+    } catch {
+      // ignora erro de armazenamento
+    }
+  }, [formaPagamento])
 
   useEffect(() => {
     buscarProdutos()
